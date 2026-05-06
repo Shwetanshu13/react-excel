@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Reset & Globals ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #09090f;
+  --surface:   rgba(18, 18, 32, 0.8);
+  --border:    rgba(255 255 255 / 0.07);
+  --accent:    #6366f1;
+  --accent-lt: #818cf8;
+  --text:      #e2e8f0;
+  --muted:     #64748b;
+  --card-bg:   rgba(15, 15, 28, 0.75);
+  --radius:    12px;
+}
+
+html, body, #root {
+  height: 100%;
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* ── App Layout ───────────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 0 0 40px;
+  position: relative;
+}
+
+/* Ambient glows */
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+  top: -200px; left: -100px;
+}
+.glow-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%);
+  bottom: 0; right: -100px;
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 9, 15, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.app-title span { color: var(--accent-lt); }
+
+.version-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: rgba(99,102,241,0.12);
+  color: var(--accent-lt);
+  border: 1px solid rgba(99,102,241,0.25);
+  letter-spacing: 0.05em;
+}
+
+.feature-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+.chip-dag   { background: rgba(99,102,241,0.1);  color: #818cf8; border-color: rgba(99,102,241,0.3);  }
+.chip-topo  { background: rgba(16,185,129,0.1);  color: #6ee7b7; border-color: rgba(16,185,129,0.3);  }
+.chip-circ  { background: rgba(251,146,60,0.1);  color: #fdba74; border-color: rgba(251,146,60,0.3);  }
+
+/* ── Formula Bar ──────────────────────────────────────────────── */
+.formula-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 28px;
+  background: rgba(12, 12, 22, 0.9);
+  border-bottom: 1px solid var(--border);
+  min-height: 40px;
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 57px;
+  z-index: 99;
+}
+
+.cell-id-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: rgba(99,102,241,0.15);
+  color: var(--accent-lt);
+  border: 1px solid rgba(99,102,241,0.3);
+  min-width: 36px;
+  text-align: center;
+}
+
+.fx-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.formula-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #a5b4fc;
+}
+
+.formula-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Main Layout ──────────────────────────────────────────────── */
+.main {
+  display: flex;
+  gap: 24px;
+  padding: 28px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────── */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 220px;
+  max-width: 240px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  backdrop-filter: blur(12px);
+}
+
+.card-warning {
+  border-color: rgba(251,146,60,0.2);
+  background: rgba(251,146,60,0.04);
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Legend */
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.legend-example {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+/* Ops */
+.ops-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.op-badge {
+  background: rgba(99,102,241,0.1);
+  border: 1px solid rgba(99,102,241,0.25);
+  color: var(--accent-lt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+/* Examples */
+.example-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.example-list code {
+  font-family: 'JetBrains Mono', monospace;
+  color: #c7d2fe;
+  font-size: 12px;
+}
+
+.example-list code.hint {
+  color: #a5b4fc;
+  background: rgba(99,102,241,0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 6px; height: 6px; }
+::-webkit-scrollbar-track   { background: transparent; }
+::-webkit-scrollbar-thumb   { background: rgba(99,102,241,0.3); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.5); }

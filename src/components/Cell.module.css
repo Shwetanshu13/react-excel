@@ -1,0 +1,75 @@
+.cell {
+  width: 100px;
+  min-width: 80px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(255 255 255 / 0.06);
+  border-right: 1px solid rgba(255 255 255 / 0.06);
+  border-bottom: 1px solid rgba(255 255 255 / 0.06);
+  background: rgba(18, 18, 30, 0.6);
+  cursor: cell;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  vertical-align: middle;
+}
+
+.cell:hover {
+  background: rgba(99, 102, 241, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.4);
+  z-index: 2;
+}
+
+.cell.editing {
+  background: rgba(10, 10, 20, 0.9);
+  padding: 0;
+  box-shadow: 0 0 0 2px #6366f1, 0 0 16px rgba(99, 102, 241, 0.4);
+  z-index: 10;
+}
+
+.value {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: #e2e8f0;
+  text-align: right;
+}
+
+.formula .value {
+  color: #a5b4fc;
+  text-align: right;
+}
+
+.empty .value::before {
+  content: '';
+}
+
+.error .value {
+  color: #f87171;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.circ .value {
+  color: #fb923c;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #c7d2fe;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  padding: 0 10px;
+  caret-color: #6366f1;
+}
